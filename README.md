@@ -56,3 +56,11 @@ Fundamentals live in the `LIB` array in the page script. Each row is:
 ```
 
 Use `null` for a figure that does not apply. The `DEFAULT` array is unused. The default dashboard is computed by `topPicks()`.
+
+## Releases
+
+`tools/bump_version.sh <major|minor|patch> [--push] [--dry-run]` creates the next `vX.Y.Z` git tag from the latest one. It refuses to run with uncommitted changes and only pushes with `--push`.
+
+## License
+
+GNU General Public License v3.0. See `LICENSE`.
