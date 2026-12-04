@@ -63,7 +63,7 @@ Use `null` for a figure that does not apply. The `DEFAULT` array is unused. The 
 
 ## Releases
 
-`tools/bump_version.sh <major|minor|patch> [--push] [--dry-run]` creates the next `vX.Y.Z` git tag from the latest one. It refuses to run with uncommitted changes and only pushes with `--push`.
+`tools/bump_version.sh <major|minor|patch> [--push] [--dry-run]` creates the next `vX.Y.Z` git tag from the latest one. It refuses to run with uncommitted changes and only pushes with `--push`. Pushing a `vX.Y.Z` tag triggers `.github/workflows/release.yml`, which creates a GitHub Release with generated notes and `index.html` attached.
 
 ## License
 
