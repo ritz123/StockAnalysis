@@ -40,7 +40,19 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
 h1{font-size:26px;letter-spacing:-.01em}
 .sub{color:var(--muted);margin:4px 0 0;max-width:70ch}
 .num{font-variant-numeric:tabular-nums}
-header.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+header.top{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center;
+  padding:36px clamp(20px,4vw,48px) 28px;border:1px solid var(--line);border-radius:16px;
+  background:radial-gradient(120% 140% at 100% 0%,var(--accent-soft),transparent 60%),radial-gradient(90% 120% at 0% 100%,var(--second-soft),transparent 55%),var(--surface)}
+header.top .eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+header.top h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.025em}
+header.top .sub{font-size:clamp(14px,1.6vw,16px);margin-top:14px;max-width:62ch}
+.hero-art{width:clamp(150px,22vw,240px);height:auto;color:var(--accent)}
+.hero-art .ring{fill:none;stroke:var(--line);stroke-width:1}
+.hero-art .axis{stroke:var(--line);stroke-width:1}
+.hero-art .a{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.hero-art .b{fill:var(--second-soft);stroke:var(--second);stroke-width:2;stroke-linejoin:round}
+header.top .add{grid-column:1/-1;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:640px){header.top{grid-template-columns:1fr;padding-top:28px}.hero-art{display:none}}
 .add{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 input,select,button{font:inherit;color:var(--ink)}
 input,select{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
@@ -126,9 +138,18 @@ svg.pchart{touch-action:pan-y}
 <div class="wrap">
   <header class="top">
     <div>
+      <span class="eyebrow">NIFTY 100 &middot; Fundamentals screener</span>
       <h1>NIFTY Fundamentals Radar</h1>
       <p class="sub">The dashboard opens with the highest-scoring company in each sector, scored 0 to 100 on six fundamentals and drawn as a spider chart. A health verdict sits beside every chart. Use the sector chips to browse about 100 more companies.</p>
     </div>
+    <svg class="hero-art" viewBox="-110 -110 220 220" aria-hidden="true">
+      <polygon class="ring" points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50"/>
+      <polygon class="ring" points="0,-66 57.2,-33 57.2,33 0,66 -57.2,33 -57.2,-33"/>
+      <polygon class="ring" points="0,-33 28.6,-16.5 28.6,16.5 0,33 -28.6,16.5 -28.6,-16.5"/>
+      <path class="axis" d="M0-100V100M-86.6-50L86.6 50M-86.6 50L86.6-50"/>
+      <polygon class="b" points="0,-52 60,-30 45,36 0,48 -50,30 -62,-34"/>
+      <polygon class="a" points="0,-88 70,-42 78,44 0,70 -55,38 -74,-40"/>
+    </svg>
     <form class="add" id="addForm" autocomplete="off">
       <input id="sym" list="symlist" placeholder="NSE symbol, e.g. INFY" aria-label="NSE symbol to add">
       <datalist id="symlist"></datalist>
@@ -176,7 +197,7 @@ svg.pchart{touch-action:pan-y}
     </table></div>
     <p>Health score is the average of the axes that apply. A blank axis (ROCE and debt for banks) is drawn at the midpoint as a hollow dot and left out of the average. Verdicts: Strong 65 or more, Healthy 50 to 64, Watch 38 to 49, Weak below 38. Scores compare against absolute thresholds, not against sector peers, so capital-heavy sectors score lower on margin and debt.</p>
   </details>
-  <footer>Figures are rough, rounded estimates for FY2025 (consolidated, trailing P/E) typed into this page from memory of public filings and screeners. Fundamentals are not live and have not been checked against NSE or company reports, and the smaller names are the least certain. Price charts use closing prices for up to five years (NSE, via Yahoo Finance; daily for the last year, weekly before that) captured once on 4 Dec 2026 and embedded in the page, so they do not update. Tata Motors and LTIMindtree appear under their new listings (TMPV, LTM) and the fundamentals shown for them predate the Tata Motors demerger and the LTM rename. Sector lists mix NIFTY 100, NIFTY Next 50 and a few mid caps so each sector has enough names; Cement and Telecom have fewer large listed companies. Verify before relying on any figure. This is a screening aid, not investment advice.</footer>
+  <footer>Figures are rough, rounded estimates for FY2025 (consolidated, trailing P/E) typed into this page from memory of public filings and screeners. Fundamentals are not live and have not been checked against NSE or company reports, and the smaller names are the least certain. Price charts use closing prices for up to five years (NSE, via Yahoo Finance; daily for the last year, weekly before that) captured once on 4 Dec 2026 and embedded in the page, so they do not update. Tata Motors and LTIMindtree appear under their new listings (TMPV, LTM) and the fundamentals shown for them predate the Tata Motors demerger and the LTM rename. Sector lists mix NIFTY 100, NIFTY Next 50 and a few mid caps so each sector has enough names; Cement and Telecom have fewer large listed companies. Verify before relying on any figure. This is a screening aid, not investment advice.<br><br>&copy; 2026 Biplab Sarkar. Released under the GNU General Public License v3.0.</footer>
 </div>
 <div class="tip" id="tip"></div>
 
