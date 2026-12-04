@@ -2,7 +2,11 @@
 
 A single-page dashboard that scores NSE-listed companies on six fundamentals, draws each as a spider chart, and gives a health verdict. It also shows a share price chart for the selected company.
 
-The page is one self-contained file, `nifty-radar.html`. It has no build step and no server. It was published as a Claude artifact, but it also works opened directly in a browser.
+The page is one self-contained file, `index.html`. It has no build step and no server. It was published as a Claude artifact, but it also works opened directly in a browser.
+
+## Live site
+
+Published with GitHub Pages at https://ritz123.github.io/StockAnalysis/ (served from the `main` branch root; `index.html` is the page and `.nojekyll` turns off Jekyll processing).
 
 ## Features
 
@@ -42,10 +46,10 @@ Verdicts: Strong 65 or more, Healthy 50 to 64, Watch 38 to 49, Weak below 38. A 
 `tools/fetch_prices.py` reads the symbol list from the HTML, downloads prices for each symbol, and writes a JSON file. It needs network access and Python 3 with only the standard library.
 
 ```
-python3 -I tools/fetch_prices.py nifty-radar.html prices.json
+python3 -I tools/fetch_prices.py index.html prices.json
 ```
 
-Then replace the contents of the `<script>window.NFR_PRICES=...;</script>` block near the end of `nifty-radar.html` with the new JSON. The script has no automatic splice step. It lists any symbol that failed to download. A symbol that Yahoo no longer serves (for example after a rename) needs its entry in the `LIB` array renamed.
+Then replace the contents of the `<script>window.NFR_PRICES=...;</script>` block near the end of `index.html` with the new JSON. The script has no automatic splice step. It lists any symbol that failed to download. A symbol that Yahoo no longer serves (for example after a rename) needs its entry in the `LIB` array renamed.
 
 ## Updating fundamentals
 

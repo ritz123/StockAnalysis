@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NIFTY Fundamentals Radar</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 /* Layout: ranked card grid on the left, sticky detail panel (large radar + verdict) on the right; detail comes first on phones. */
@@ -9,6 +13,7 @@
   --second:#c4570f; --second-soft:rgba(196,87,15,.14);
   --good:#1b7a46; --good-bg:#dff3e6; --ok:#1f6f9f; --ok-bg:#dcecf6; --warn:#946200; --warn-bg:#faedc9; --bad:#b3261e; --bad-bg:#f9dedb;
   --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -27,7 +32,8 @@
   --good:#5cc98a; --good-bg:#17382a; --ok:#6bb3e3; --ok-bg:#16364a; --warn:#e8bd5a; --warn-bg:#3d3114; --bad:#f08a82; --bad-bg:#43211f;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.45;margin:0;
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.45;margin:0;
   padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
@@ -115,7 +121,8 @@ footer{color:var(--muted);font-size:12px;max-width:90ch}
 .pchg.up{color:var(--good)}.pchg.down{color:var(--bad)}
 svg.pchart{touch-action:pan-y}
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <header class="top">
     <div>
@@ -563,3 +570,5 @@ state.list=state.list.filter(function(s){return find(s)});
 render();
 })();
 </script>
+</body>
+</html>
